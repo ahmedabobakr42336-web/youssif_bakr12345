@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>إدارة الطلبات</title>
+   <style>
+    /* أساسي */
+    body {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      padding: 20px;
+      background: linear-gradient(135deg, #e0f2f1, #f1f8e9);
+      min-height: 100vh;
+    }
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2em;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+    .filter-box {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    select {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    select:hover { border-color: #2e7d32; }
+
+    /* الجدول */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      animation: fadeIn 0.8s ease-in;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: center;
+      vertical-align: middle;
+      transition: background 0.3s;
+    }
+    th {
+      background: #2e7d32;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    tr:hover {
+      background: #f1f1f1;
+      transform: scale(1.01);
+      transition: all 0.2s;
+    }
+
+    /* الحالة */
+    .status {
+      font-weight: bold;
+      padding: 5px 12px;
+      border-radius: 6px;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+    .new { background: #ffecb3; color: #f57c00; }
+    .done { background: #c8e6c9; color: #2e7d32; }
+
+    /* أزرار */
+    .btn {
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      margin: 2px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .btn-done { background: #0288d1; }
+    .btn-done:hover { background: #0277bd; transform: translateY(-2px); }
+    .btn-delete { background: #d32f2f; }
+    .btn-delete:hover { background: #b71c1c; transform: translateY(-2px); }
+    .btn-print { background: #388e3c; }
+    .btn-print:hover { background: #2e7d32; transform: translateY(-2px); }
+
+    /* بيانات العميل */
+    .customer-info {
+      text-align: right;
+      font-size: 14px;
+      line-height: 1.6;
+      transition: color 0.3s;
+    }
+    .customer-info strong { color: #2e7d32; }
+
+    /* إشعار */
+    #notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #2e7d32;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 12px;
+      font-size: 16px;
+      display: none;
+      z-index: 9999;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      animation: slideIn 0.5s ease forwards;
+    }
+
+    /* أنيميشن */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  
+
+  <h1>📦 الطلبات المسجلة</h1>
+
+  <div class="filter-box">
+    <label for="filter">عرض: </label>
+    <select id="filter" onchange="loadOrders()">
+      <option value="all">كل الطلبات</option>
+      <option value="new">الطلبات الجديدة</option>
+      <option value="done">الطلبات المكتملة</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>بيانات العميل</th>
+        <th>المنتجات</th>
+        <th>إجمالي الطلب</th>
+        <th>التاريخ</th>
+        <th>الحالة</th>
+        <th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody id="orders-table"></tbody>
+  </table>
+
+  <audio id="notify-sound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
+  <div id="notification">📢 وصل طلب جديد!</div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+  <!-- jsPDF + AutoTable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyD-pSGPlz4gHmBpzHAzF1bExzkz1JWCAT4",
+  authDomain: "youssif-bakr-website.firebaseapp.com",
+  projectId: "youssif-bakr-website",
+  storageBucket: "youssif-bakr-website.firebasestorage.app",
+  messagingSenderId: "303842130399",
+  appId: "1:303842130399:web:5ce879e0022085c1a42c6a",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+const ordersTable = document.getElementById("orders-table");
+let unsubscribe = null;
+let firstLoad = true;
+
+// طلب صلاحية الإشعارات
+if ("Notification" in window && Notification.permission !== "granted") {
+  Notification.requestPermission();
+}
+
+function showNotification(message) {
+  const notifyBox = document.getElementById("notification");
+  const notifySound = document.getElementById("notify-sound");
+
+  notifyBox.textContent = message;
+  notifyBox.style.display = "block";
+  notifySound.play();
+  setTimeout(() => { notifyBox.style.display = "none"; }, 4000);
+
+  if ("Notification" in window && Notification.permission === "granted") {
+    new Notification("📦 طلب جديد", {
+      body: message,
+      icon: "https://cdn-icons-png.flaticon.com/512/2331/2331970.png"
+    });
+  }
+}
+
+function loadOrders() {
+  ordersTable.innerHTML = "";
+  const filter = document.getElementById("filter").value;
+
+  if (unsubscribe) unsubscribe();
+
+  unsubscribe = db.collection("orders")
+    .orderBy("createdAt", "asc")
+    .onSnapshot(snapshot => {
+      ordersTable.innerHTML = "";
+      let index = 1;
+
+      snapshot.docChanges().forEach(change => {
+        if (change.type === "added" && !firstLoad) {
+          showNotification(`وصل طلب جديد من: ${change.doc.data().customer?.name || "عميل"}`);
+        }
+      });
+
+      snapshot.forEach(doc => {
+        const order = doc.data();
+
+        // فلترة حسب الاختيار
+        if (filter === "new" && order.status !== "new") return;
+        if (filter === "done" && order.status !== "done") return;
+
+        const tr = document.createElement("tr");
+        let total = 0;
+        const itemsList = (order.items || []).map(item => {
+          const itemTotal = item.price * item.quantity;
+          total += itemTotal;
+          return `${item.name} × ${item.quantity} = ${itemTotal} LE`;
+        }).join("<br>");
+
+        const customerInfo = `
+          👤 ${order.customer?.name || "غير محدد"}<br>
+          📞 ${order.customer?.phone || "غير محدد"}<br>
+          📍 ${order.customer?.address || "غير محدد"}
+        `;
+
+        tr.innerHTML = `
+          <td>${index++}</td>
+          <td><div class="customer-info">${customerInfo}</div></td>
+          <td>${itemsList}</td>
+          <td><strong>${total} LE</strong></td>
+          <td>${order.createdAt ? order.createdAt.toDate().toLocaleString() : "—"}</td>
+          <td><span class="status ${order.status}">${order.status}</span></td>
+          <td>
+            <button class="btn btn-done" onclick="markAsDone('${doc.id}')">تم</button>
+            <button class="btn btn-delete" onclick="deleteOrder('${doc.id}')">🗑 حذف</button>
+            <button class="btn btn-print" onclick="printInvoice('${doc.id}')">🖨️ فاتورة</button>
+          </td>
+        `;
+        ordersTable.appendChild(tr);
+      });
+
+      firstLoad = false;
+    });
+}
+
+
+
+async function markAsDone(orderId) {
+  await db.collection("orders").doc(orderId).update({ status: "done" });
+}
+
+async function deleteOrder(orderId) {
+  if (confirm("هل أنت متأكد من حذف هذا الطلب؟")) {
+    await db.collection("orders").doc(orderId).delete();
+  }
+}
+
+async function printInvoice(orderId) {
+  const { jsPDF } = window.jspdf;
+  const docSnap = await db.collection("orders").doc(orderId).get();
+  const order = docSnap.data();
+  if (!order) return alert("الطلب غير موجود!");
+
+  const pdf = new jsPDF();
+
+  pdf.setFontSize(18);
+  pdf.text("فاتورة الطلب", 105, 20, { align: "center" });
+
+  pdf.setFontSize(12);
+  pdf.text(`رقم الطلب: ${orderId}`, 20, 40);
+  pdf.text(`التاريخ: ${order.createdAt ? order.createdAt.toDate().toLocaleString() : "—"}`, 20, 50);
+
+  pdf.text("بيانات العميل:", 20, 70);
+  pdf.text(`👤 الاسم: ${order.customer?.name || "غير محدد"}`, 20, 80);
+  pdf.text(`📞 الهاتف: ${order.customer?.phone || "غير محدد"}`, 20, 90);
+  pdf.text(`📍 العنوان: ${order.customer?.address || "غير محدد"}`, 20, 100);
+
+  let total = 0;
+  const rows = (order.items || []).map(item => {
+    const itemTotal = item.price * item.quantity;
+    total += itemTotal;
+    return [item.name, item.quantity.toString(), item.price + " LE", itemTotal + " LE"];
+  });
+
+  pdf.autoTable({
+    startY: 120,
+    head: [["المنتج", "الكمية", "سعر الوحدة", "الإجمالي"]],
+    body: rows,
+    styles: { fontSize: 12, halign: "center" },
+    headStyles: { fillColor: [46, 125, 50] }
+  });
+
+  pdf.text(`إجمالي الطلب: ${total} LE`, 20, pdf.lastAutoTable.finalY + 20);
+  pdf.save(`فاتورة-${orderId}.pdf`);
+}
+
+loadOrders();
+</script>
+</body>
+</html>

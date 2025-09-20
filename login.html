@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>تسجيل الدخول</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 30px;">
+  <h2>🔑 تسجيل الدخول للوحة الإدارة</h2>
+  <form id="loginForm">
+    <input type="email" id="email" placeholder="📧 البريد الإلكتروني" required style="padding:8px; margin:5px;" />
+    <br />
+    <input type="password" id="password" placeholder="🔒 كلمة المرور" required style="padding:8px; margin:5px;" />
+    <br />
+    <!-- <button type="submit" style="padding:10px 20px; margin-top:10px; background:#2196f3; color:#fff; border:none; border-radius:5px; cursor:pointer;">
+      دخول
+    </button> -->
+      <button type="submit" style="padding:10px 20px; margin-top:10px; background:#2196f3; color:#fff; border:none; border-radius:5px; cursor:pointer;">
+      <a href="orders.html">دخول</a>
+    </button>
+  </form>
+
+  <p id="error" style="color: red;"></p>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+
+    // 🔑 بيانات Firebase الخاصة بمشروعك
+    const firebaseConfig = {
+     apiKey: "AIzaSyD-pSGPlz4gHmBpzHAzF1bExzkz1JWCAT4",
+  authDomain: "youssif-bakr-website.firebaseapp.com",
+  projectId: "youssif-bakr-website",
+  storageBucket: "youssif-bakr-website.firebasestorage.app",
+  messagingSenderId: "303842130399",
+  appId: "1:303842130399:web:5ce879e0022085c1a42c6a",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // تسجيل الدخول
+    const loginForm = document.getElementById("loginForm");
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        window.location.href = "orders.html"; // ✅ بعد تسجيل الدخول نروح للـ Dashboard
+      } catch (error) {
+        document.getElementById("error").textContent = "❌ خطأ: " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>

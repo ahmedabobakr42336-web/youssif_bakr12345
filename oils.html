@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قسم الزيوت الطبيعيه</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+    body {
+      background: #f4f6f9;
+      direction: rtl;
+    }
+    header {
+      background: #f3f2f2;
+      color: #0c0c0c;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: 80px;
+    }
+    header h1 img {
+      width: 100px;
+      height: 100px;
+    }
+    nav {
+      display: flex;
+      gap: 25px;
+      position: relative;
+    }
+    nav a {
+      color: #030303;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #d4af37;
+    }
+
+    /* عداد السلة */
+    #cart-count {
+      background: red;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 50%;
+      padding: 2px 6px;
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      min-width: 18px;
+      text-align: center;
+    }
+    .bounce {
+      animation: bounce-scale 0.6s ease, glow 1.5s ease;
+    }
+    @keyframes bounce-scale {
+      0%   { transform: scale(1); }
+      30%  { transform: scale(1.4); }
+      50%  { transform: scale(0.9); }
+      70%  { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    @keyframes glow {
+      0%   { box-shadow: 0 0 5px yellow; }
+      50%  { box-shadow: 0 0 20px orange; }
+      100% { box-shadow: 0 0 5px yellow; }
+    }
+
+    /* المنتجات */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .product {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s ease;
+    }
+    .product:hover {
+      transform: translateY(-5px);
+    }
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 2px solid #eee;
+    }
+    .product strong {
+      display: block;
+      margin-top: 15px;
+      font-size: 18px;
+      color: #333;
+    }
+    .product p {
+      color: #888;
+      margin: 10px 0;
+    }
+    .quantity-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 15px 0;
+      gap: 10px;
+    }
+    .quantity-controls button {
+      width: 40px;
+      height: 40px;
+      font-size: 22px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      background: #eeeeee;
+      color: #333;
+      font-weight: bold;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .quantity-controls button:hover {
+      background-color: #c8e6c9;
+      transform: scale(1.1);
+    }
+    .quantity-controls button:active {
+      transform: scale(0.95);
+      background-color: #a5d6a7;
+    }
+    .quantity {
+      font-size: 20px;
+      font-weight: bold;
+      min-width: 30px;
+      text-align: center;
+    }
+    .product button:last-child {
+      margin-bottom: 15px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+    .product button:last-child:hover {
+      background-color: #218838;
+    }
+  </style>
+    <style>
+    
+     * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+    }
+
+    header {
+      height: 20vh;
+      background: #f3f2f2;
+      color: #0c0c0c;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: 80px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #d4af37;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    header h1:hover {
+      transform: scale(1.1);
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      
+    }
+
+    nav a {
+      color: #030303;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+     /* Gradient fill animation */
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(135deg, #37d46b, #8d6e20);
+      border-radius: 8px;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+      z-index: -1;
+    }
+
+    nav a:hover::before {
+      transform: scaleX(1);
+    }
+    nav a:hover {
+      color: #d4af37;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+     .hero {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(rgba(64,77,37,0.7), rgba(64,77,37,0.7)), 
+              url('logo2.jpg') no-repeat center center/cover;
+  color: #fff;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  animation: fadeSlide 1.5s ease forwards;
+}
+
+.hero h2 {
+  font-size: 38px;
+  margin-bottom: 15px;
+  font-family: 'Amiri', serif; /* خط إسلامي */
+  animation: glowText 2s ease-in-out infinite alternate;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+
+.btn:hover {
+  background: #fff;
+  color: #404d25;
+  transform: scale(1.05);
+}
+ 
+
+
+
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #d4af37;
+  color: #404d25;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #404d25;
+}
+ .hero-slider {
+  position: relative;
+  height: 80vh;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.overlay {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.overlay h2 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.overlay p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+
+.btn:hover {
+  background: #fff;
+  color: #404d25;
+  transform: scale(1.05);
+}
+
+
+
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #404d25;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #d4af37;
+  color: #404d25;
+}
+
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+   
+    footer {
+      background: #404d25;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    /* Responsive Nav */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: #fff;
+      margin: 3px 0;
+    }
+
+    @media(max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #404d25;
+        padding: 10px;
+      }
+      nav.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+    }
+     .price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #e67e22;
+      margin-bottom: 12px;
+    }
+    .logo{
+        width: 100px;
+        height: 100px;
+    }
+     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #404d25;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #2d381a;
+      transform: scale(1.05);
+    }
+
+    .btn i {
+      font-size: 14px;
+    }
+        /* Floating Social Buttons */
+    .social-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    .social-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    .social-btn:hover { transform: scale(1.1); }
+
+    .wa { background: #25D366; }
+    .fb { background: #1877F2; }
+
+    .social-btn svg { width: 26px; height: 26px; fill: #fff; }
+    /* Top banner */
+    .top-banner {
+      background: #4CAF50;
+      color: #fff;
+      padding: 0.5rem;
+      font-size: 0.9rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .banner-text {
+      display: inline-block;
+      animation: scroll-left 15s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .close-banner {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 1.2rem;
+      background: transparent;
+      border: none;
+      color: #fff;
+    }
+    .quantity-control {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .quantity-control button {
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+      background: #eee;
+      border: none;
+      cursor: pointer;
+    }
+
+    .quantity-control span {
+      padding: 0 10px;
+      font-weight: bold;
+    }
+
+  </style> 
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      direction: rtl;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .card {
+      width: 200px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+    .quantity-control {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .quantity-control button {
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+    }
+    .btn {
+      background-color: green;
+      color: white;
+      padding: 8px 12px;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+<style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f4f4;
+      padding: 40px;
+      direction: rtl;
+      text-align: center;
+    }
+
+    .products-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .product {
+      width: 250px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .product:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0, 128, 0, 0.3);
+    }
+
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 2px solid #eee;
+    }
+
+    .product strong {
+      display: block;
+      margin-top: 15px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .product p {
+      color: #888;
+      margin: 10px 0;
+    }
+
+    .quantity-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 15px 0;
+  gap: 10px;
+}
+
+.quantity-controls button {
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #eeeeee;
+  color: #333;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.quantity-controls button:hover {
+  background-color: #c8e6c9;
+  transform: scale(1.1);
+}
+
+.quantity-controls button:active {
+  transform: scale(0.95);
+  background-color: #a5d6a7;
+}
+
+.quantity {
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 30px;
+  text-align: center;
+}
+
+    .product button:last-child {
+      margin-bottom: 15px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+
+    .product button:last-child:hover {
+      background-color: #218838;
+    }
+    
+    
+  </style>
+   <style>
+   
+
+    .twabel_h1 h1 {
+      font-size: 48px;
+      font-weight: 800;
+      color: transparent;
+      background: linear-gradient(90deg, #ffb86b, #822d2d, #ffb86b);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: slideGradient 3s linear infinite,
+                 fadeUp 1s ease-out forwards;
+      opacity: 0;
+      margin: 50px;
+    }
+
+    @keyframes slideGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    
+    <h1><img src="logo.png" alt="Logo"></h1>
+    <nav>
+      <a href="bakr.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="#"><i class="fa-solid fa-magnifying-glass"></i> بحث</a>
+      <a href="cart.html">
+        <i class="fa-solid fa-cart-shopping"></i> سلة
+        <span id="cart-count">0</span>
+      </a>
+    </nav>
+  </header>
+<div class="twabel_h1">
+    <h1>اهلا بكم في قسم الزيوت الطبيعية</h1>
+</div>
+   <section class="products">
+ 
+     <div class="cards">
+        <!-- كارت 1 -->
+  <div class="product" data-name="سبع زيوت" data-price="45">
+    <img src="سبع زيوت.jpeg" alt="سبع زيوت"><br>
+    <strong>  سبع زيوت</strong>
+    <p>LE 45.00</p>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQty(this)">-</button>
+      <span class="quantity">1</span>
+      <button onclick="increaseQty(this)">+</button>
+    </div>
+    <button onclick="addToCart(this)">أضف إلى السلة</button>
+  </div>
+   <!-- كارت 2 -->
+  <div class="product" data-name="زيت الخروع" data-price="25">
+    <img src="زيت الخروع.jpeg" alt="زيت خروع"><br>
+    <strong>  زيت الخروع</strong>
+    <p>LE 25.00</p>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQty(this)">-</button>
+      <span class="quantity">1</span>
+      <button onclick="increaseQty(this)">+</button>
+    </div>
+    <button onclick="addToCart(this)">أضف إلى السلة</button>
+  </div>
+   <!-- كارت 3 -->
+  <div class="product" data-name="زيت الروزماري" data-price="25">
+    <img src="زيت روزماري.jpeg" alt="زيت روزماري"><br>
+    <strong> زيت روزماري </strong>
+    <p>LE 25.00</p>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQty(this)">-</button>
+      <span class="quantity">1</span>
+      <button onclick="increaseQty(this)">+</button>
+    </div>
+    <button onclick="addToCart(this)">أضف إلى السلة</button>
+  </div>
+  
+   <!-- كارت 4 -->
+  <div class="product" data-name="زيت الورد" data-price="25">
+    <img src="زيت الورد.jpeg" alt="زيت الورد"><br>
+    <strong> زيت الورد </strong>
+    <p>LE 25.00</p>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQty(this)">-</button>
+      <span class="quantity">1</span>
+      <button onclick="increaseQty(this)">+</button>
+    </div>
+    <button onclick="addToCart(this)">أضف إلى السلة</button>
+  </div>
+    <!-- كارت 5 -->
+  <div class="product" data-name="زيت جرجير" data-price="25">
+    <img src="زيت جرجير.jpeg" alt="زيت جرجير"><br>
+    <strong>  زيت جرجير </strong>
+    <p>LE 25.00</p>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQty(this)">-</button>
+      <span class="quantity">1</span>
+      <button onclick="increaseQty(this)">+</button>
+    </div>
+    <button onclick="addToCart(this)">أضف إلى السلة</button>
+  </div>
+    <!-- كارت 6 -->
+  <div class="product" data-name="زيت لوز حلو" data-price="25">
+    <img src="زيت اللوز.jpeg" alt="زيت لوز حلو"><br>
+    <strong>  زيت لوز حلو </strong>
+    <p>LE 25.00</p>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQty(this)">-</button>
+      <span class="quantity">1</span>
+      <button onclick="increaseQty(this)">+</button>
+    </div>
+    <button onclick="addToCart(this)">أضف إلى السلة</button>
+  </div>
+    <!-- كارت 7 -->
+  <div class="product" data-name="زيت نعناع" data-price="25">
+    <img src="زين نعناع.jpeg" alt="زيت نعاع"><br>
+    <strong>  زيت نعناع </strong>
+    <p>LE 25.00</p>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQty(this)">-</button>
+      <span class="quantity">1</span>
+      <button onclick="increaseQty(this)">+</button>
+    </div>
+    <button onclick="addToCart(this)">أضف إلى السلة</button>
+  </div>
+    <!-- كارت 8 -->
+  <div class="product" data-name="زيت حبه البركه" data-price="30">
+    <img src="زيت حبه البركه.jpeg" alt="زيت حبه البركه"><br>
+    <strong>  زيت حبه البركه </strong>
+    <p>LE 30.00</p>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQty(this)">-</button>
+      <span class="quantity">1</span>
+      <button onclick="increaseQty(this)">+</button>
+    </div>
+    <button onclick="addToCart(this)">أضف إلى السلة</button>
+  </div>
+  <!-- كارت 9 -->
+  <div class="product" data-name="زيت قرنفل" data-price="30">
+    <img src="زيت قرنفل.jpeg" alt="زيت قرنفل"><br>
+    <strong>  زيت قرنفل </strong>
+    <p>LE 30.00</p>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQty(this)">-</button>
+      <span class="quantity">1</span>
+      <button onclick="increaseQty(this)">+</button>
+    </div>
+    <button onclick="addToCart(this)">أضف إلى السلة</button>
+  </div>
+    <!-- كارت 10 -->
+  <div class="product" data-name="زيت جوز هند" data-price="30">
+    <img src="زيت جوز هند.jpeg" alt="زيت جوز هند"><br>
+    <strong>  زيت جوز هند </strong>
+    <p>LE 30.00</p>
+
+    <div class="quantity-controls">
+      <button onclick="decreaseQty(this)">-</button>
+      <span class="quantity">1</span>
+      <button onclick="increaseQty(this)">+</button>
+    </div>
+    <button onclick="addToCart(this)">أضف إلى السلة</button>
+  </div>
+   
+
+  </section>
+
+   <script>
+    // Toggle Menu
+    const menuToggle = document.getElementById("menu-toggle");
+    const nav = document.getElementById("nav");
+
+    menuToggle.addEventListener("click", () => {
+      nav.classList.toggle("active");
+    });
+  </script>
+
+<script>
+  let slides = document.querySelectorAll(".slide");
+  let indexx = 0;
+
+  function showSlide() {
+    // اخفاء كل الصور
+    slides.forEach(slide => slide.classList.remove("active"));
+    // اظهار الصورة الحالية
+    slides[index].classList.add("active");
+    // الانتقال للصورة التالية
+    index = (index + 1) % slides.length;
+  }
+
+  // أول تشغيل
+  showSlide();
+  // تغيير الصورة كل 3 ثواني
+  setInterval(showSlide, 3000);
+
+
+    // تعديل الكمية في كل كارت
+    function changeQuantity(button, delta) {
+      const quantitySpan = button.parentElement.querySelector('.quantity');
+      let quantity = parseInt(quantitySpan.textContent);
+      quantity += delta;
+      if (quantity < 1) quantity = 1;
+      quantitySpan.textContent = quantity;
+    }
+
+    // ربط زر "أضف إلى السلة" بالكمية المختارة
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.card');
+        const id = card.getAttribute('data-id');
+        const name = card.getAttribute('data-name');
+        const price = parseFloat(card.getAttribute('data-price'));
+        const image = card.getAttribute('data-image');
+        const quantity = parseInt(card.querySelector('.quantity').textContent);
+
+        // هنا يتم تنفيذ العملية المطلوبة (مثلاً إرسالها إلى السلة أو تخزينها)
+        console.log(`✅ تم إضافة المنتج للسلة:
+          - ID: ${id}
+          - الاسم: ${name}
+          - السعر: ${price}
+          - الكمية: ${quantity}
+          - الصورة: ${image}
+        `);
+
+        alert(`تم إضافة ${quantity} × ${name} إلى السلة`);
+      });
+    });
+  </script>
+
+
+  <script>
+    function increaseQty(button) {
+      const qtySpan = button.parentElement.querySelector('.quantity');
+      qtySpan.textContent = parseInt(qtySpan.textContent) + 1;
+    }
+
+    function decreaseQty(button) {
+      const qtySpan = button.parentElement.querySelector('.quantity');
+      const currentQty = parseInt(qtySpan.textContent);
+      if (currentQty > 1) {
+        qtySpan.textContent = currentQty - 1;
+      }
+    }
+
+    function addToCart(button) {
+      const product = button.closest('.product');
+      const name = product.getAttribute('data-name');
+      const price = parseFloat(product.getAttribute('data-price'));
+      const quantity = parseInt(product.querySelector('.quantity').textContent);
+
+      // استرجاع السلة من localStorage
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      // تحقق إن كان المنتج مضاف من قبل
+      const existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({ name, price, quantity });
+      }
+
+      // حفظ السلة من جديد
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      alert('تمت إضافة المنتج إلى السلة!');
+    }
+  </script>
+   <script>
+    function increaseQty(button) {
+      const qtySpan = button.parentElement.querySelector('.quantity');
+      qtySpan.textContent = parseInt(qtySpan.textContent) + 1;
+    }
+
+    function decreaseQty(button) {
+      const qtySpan = button.parentElement.querySelector('.quantity');
+      const currentQty = parseInt(qtySpan.textContent);
+      if (currentQty > 1) {
+        qtySpan.textContent = currentQty - 1;
+      }
+    }
+
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const cartCount = document.getElementById('cart-count');
+      cartCount.textContent = totalQty;
+
+      // حركة اهتزاز ولمعة
+      if (totalQty > 0) {
+        cartCount.classList.add("bounce");
+        setTimeout(() => cartCount.classList.remove("bounce"), 1500);
+      }
+    }
+
+    function addToCart(button) {
+      const product = button.closest('.product');
+      const name = product.getAttribute('data-name');
+      const price = parseFloat(product.getAttribute('data-price'));
+      const quantity = parseInt(product.querySelector('.quantity').textContent);
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existingItem = cart.find(item => item.name === name);
+
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({ name, price, quantity });
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      alert('تمت إضافة المنتج إلى السلة!');
+    }
+
+    // تحديث العداد عند تحميل الصفحة
+    updateCartCount();
+  </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>تفاصيل المنتج</title>
+<style>
+    body {
+      font-family: 'Cairo', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #f0f9ff, #cbebff);
+      margin:0;
+      padding:20px;
+    }
+
+    .container {
+      max-width:600px;
+      margin:auto;
+      background:#fff;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.1);
+      animation: fadeUp 0.8s ease-out;
+    }
+
+    img {
+      width:100%;
+      height: 50vh;
+      border-radius:12px;
+      transition: transform 0.5s ease;
+      animation: fadeIn 1s;
+    }
+    img:hover { transform: scale(1.08) rotate(-2deg); }
+
+    h2 {
+      margin:15px 0;
+      color:#333;
+      font-size:26px;
+      animation: slideDown 0.7s;
+    }
+
+    .price {
+      font-size:20px;
+      color:#0ea5a4;
+      margin-bottom:15px;
+      font-weight:bold;
+      animation: fadeIn 1.2s;
+    }
+
+    .qty-row {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:20px 0;
+      animation: fadeIn 1.4s;
+    }
+
+    .qty {
+      display:flex;
+      border:1px solid #ddd;
+      border-radius:8px;
+      overflow:hidden;
+    }
+
+    .qty button {
+      background:#f1f5f9;
+      border:none;
+      padding:12px 16px;
+      font-size:20px;
+      cursor:pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .qty button:hover {
+      background:#e2e8f0;
+      transform: scale(1.1);
+    }
+
+    .qty input {
+      width:60px;
+      text-align:center;
+      border:none;
+      font-size:18px;
+      outline:none;
+      background:#fff;
+    }
+
+    .btn {
+      width:100%;
+      padding:14px;
+      margin-top:20px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:18px;
+      font-weight:bold;
+      transition: transform 0.3s ease, background 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn.primary {
+      background:#0ea5a4;
+      color:#fff;
+      animation: fadeIn 1.6s;
+    }
+    .btn.primary:hover {
+      background:#0b8a8a;
+      transform: scale(1.05);
+      animation: pulse 1s infinite;
+    }
+
+    .btn.primary::after {
+      content:"";
+      position:absolute;
+      width:0;
+      height:0;
+      border-radius:50%;
+      background:rgba(255,255,255,0.4);
+      transform:scale(0);
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .btn.primary.ripple::after {
+      width:200%;
+      height:200%;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%) scale(1);
+      opacity:0;
+      transition: transform 0.6s, opacity 1s;
+    }
+
+    .total {
+      font-size:22px;
+      margin-top:15px;
+      font-weight:bold;
+      color:#333;
+      animation: fadeIn 1.8s;
+    }
+
+    .total span {
+      display:inline-block;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .total span.updated {
+      animation: bounce 0.6s, flash 0.6s;
+      color:#e63946;
+    }
+
+    /* ==== Animations ==== */
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(30px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity:0; }
+      to { opacity:1; }
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity:0; }
+      to { transform: translateY(0); opacity:1; }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes flash {
+      0%,100% { opacity:1; }
+      50% { opacity:0.4; }
+    }
+    a
+  {
+    text-decoration: none;
+  }
+  </style>
+
+</head>
+<body>
+  <div class="container">
+    <img id="product-image" src="" alt="">
+    <h2 id="product-name"></h2>
+    <div class="price">سعر الوحدة: <span id="unit-price"></span> ج.م</div>
+
+    <div class="qty-row">
+      <span>الكمية:</span>
+      <div class="qty">
+        <button id="minus">−</button>
+        <input type="number" id="qty" value="1" min="1">
+        <button id="plus">+</button>
+      </div>
+    </div>
+
+    <div class="total">الإجمالي: <span id="total"></span> ج.م</div>
+   
+    <button class="btn primary" id="add-to-cart" ><a href="check _out.html" > اتمام الشراء</a></button>
+  </div>
+
+  <script>
+    // بيانات المنتجات (بدلها بقاعدة بيانات أو JSON خارجي)
+    const products = {
+      1: { name: "كركديه 100 جم", price: 20, image: "كركديه.jpg" },
+      2: { name: "كمون 100 جم", price: 18, image: "كمون.jpg" },
+      3: { name: "فلفل اسود 100 جم", price: 40, image: "فلفل اسود.webp" },
+      4: { name: "شطه مطحونه 100 جم", price: 16, image: "02.png" },
+      5: { name: "كاكاو خام 100 جم", price: 40, image: "كاكاو.jpg" },
+      6: { name: "كركم 100 جم", price: 20, image: "korkom.webp" },
+      7: { name: "ثماق 100 جم", price: 30, image: "somak.jpeg" },
+      8: { name: "كزبره 100 جم", price: 8, image: "كزبره.jpg" },
+      9: { name: "قرفه 100 جم", price: 20, image: "قرفه.jpg" },
+      10: { name: "زنجبيل 100 جم", price: 35, image: "زنجبيل.jpg" },
+
+
+    };
+
+    // احضار id من الرابط
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get("id");
+    const product = products[id];
+
+    // عرض بيانات المنتج
+    document.getElementById("product-name").textContent = product.name;
+    document.getElementById("unit-price").textContent = product.price;
+    document.getElementById("product-image").src = product.image;
+
+    const qtyInput = document.getElementById("qty");
+    const totalEl = document.getElementById("total");
+    function updateTotal(){
+      totalEl.textContent = (qtyInput.value * product.price).toFixed(2);
+    }
+    updateTotal();
+
+    document.getElementById("plus").onclick = ()=>{
+      qtyInput.value = parseInt(qtyInput.value)+1;
+      updateTotal();
+    };
+    document.getElementById("minus").onclick = ()=>{
+      qtyInput.value = Math.max(1, parseInt(qtyInput.value)-1);
+      updateTotal();
+    };
+    qtyInput.oninput = updateTotal;
+
+    // إضافة للسلة
+    document.getElementById("add-to-cart").onclick = ()=>{
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({
+        id:id,
+        name:product.name,
+        price:product.price,
+        qty:parseInt(qtyInput.value),
+        image:product.image
+      });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("✅ تمت إضافة "+product.name+" إلى السلة");
+      window.location.href = "bakr.html"; // يرجع للرئيسية
+    };
+    
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,90 @@
+<section class="product-details">
+  <div class="product-info">
+    <h2 id="product-title">عنوان المنتج</h2>
+    <p id="product-desc">تفاصيل المنتج تظهر هنا...</p>
+    <p><strong>السعر:</strong> <span id="product-price"></span> ج.م</p>
+    <a href="bakr.html" class="btn">رجوع للمنتجات</a>
+  </div>
+
+  <div class="price">
+    <span id="unit-price">40</span> ج.م <span class="muted">/ عبوة</span>
+  </div>
+
+  <div class="qty-row">
+    <span>الكمية:</span>
+    <div class="qty">
+      <button type="button" id="minus" aria-label="طرح">−</button>
+      <input type="number" id="qty-input" min="1" value="1" inputmode="numeric" />
+      <button type="button" id="plus" aria-label="إضافة">+</button>
+    </div>
+    <button class="btn secondary" id="reset">تصفير</button>
+  </div>
+
+  <div class="total">الإجمالي: <span id="total">0</span> ج.م</div>
+
+  <div class="actions">
+    <a href="product-details.html" class="btn" id="add-to-cart">اضف الي السله</a>
+  </div>
+</section>
+
+<script>
+// 🔹 تحميل بيانات المنتج من localStorage
+const product = JSON.parse(localStorage.getItem("currentProduct")) || {
+  title: "عنوان المنتج",
+  desc: "تفاصيل المنتج تظهر هنا...",
+  price: 40,
+  image: "01.png"
+};
+
+document.getElementById("product-title").textContent = product.title;
+document.getElementById("product-desc").textContent = product.desc;
+document.getElementById("product-price").textContent = product.price;
+document.getElementById("unit-price").textContent = product.price;
+
+// 🔹 متغيرات التحكم في الكمية والإجمالي
+const qtyInput = document.getElementById("qty-input");
+const totalEl = document.getElementById("total");
+const unitPrice = product.price;
+
+function updateTotal() {
+  const qty = parseInt(qtyInput.value) || 1;
+  totalEl.textContent = qty * unitPrice;
+}
+
+document.getElementById("plus").addEventListener("click", () => {
+  qtyInput.value = parseInt(qtyInput.value) + 1;
+  updateTotal();
+});
+
+document.getElementById("minus").addEventListener("click", () => {
+  if (qtyInput.value > 1) {
+    qtyInput.value = parseInt(qtyInput.value) - 1;
+    updateTotal();
+  }
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  qtyInput.value = 1;
+  updateTotal();
+});
+
+// تحديث أولي
+updateTotal();
+
+// 🔹 عند الإضافة للسلة
+document.getElementById("add-to-cart").addEventListener("click", () => {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const qty = parseInt(qtyInput.value);
+
+  // إضافة المنتج للسلة
+  cart.push({
+    title: product.title,
+    price: product.price,
+    qty: qty,
+    total: qty * product.price,
+    image: product.image
+  });
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+});
+</script>

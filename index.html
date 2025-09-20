@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+     </style>
+  <!-- FontAwesome for cart icon -->
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقع عطاره يوسف بكر</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    
+     * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+    }
+
+    header {
+      height: 20vh;
+      background: #f3f2f2;
+      color: #0c0c0c;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: 80px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #d4af37;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    header h1:hover {
+      transform: scale(1.1);
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      
+    }
+
+    nav a {
+      color: #030303;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+     /* Gradient fill animation */
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(135deg, #37d46b, #8d6e20);
+      border-radius: 8px;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+      z-index: -1;
+    }
+
+    nav a:hover::before {
+      transform: scaleX(1);
+    }
+    nav a:hover {
+      color: #d4af37;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+     .hero {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(rgba(64,77,37,0.7), rgba(64,77,37,0.7)), 
+              url('logo2.jpg') no-repeat center center/cover;
+  color: #fff;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  animation: fadeSlide 1.5s ease forwards;
+}
+
+.hero h2 {
+  font-size: 38px;
+  margin-bottom: 15px;
+  font-family: 'Amiri', serif; /* خط إسلامي */
+  animation: glowText 2s ease-in-out infinite alternate;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+
+.btn:hover {
+  background: #fff;
+  color: #404d25;
+  transform: scale(1.05);
+}
+ 
+
+
+
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #d4af37;
+  color: #404d25;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #404d25;
+}
+ .hero-slider {
+  position: relative;
+  height: 80vh;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.overlay {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.overlay h2 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.overlay p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+
+.btn:hover {
+  background: #fff;
+  color: #404d25;
+  transform: scale(1.05);
+}
+
+
+
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #404d25;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #d4af37;
+  color: #404d25;
+}
+
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+   
+    footer {
+      background: #404d25;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    /* Responsive Nav */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: #fff;
+      margin: 3px 0;
+    }
+
+    @media(max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #404d25;
+        padding: 10px;
+      }
+      nav.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+    }
+     .price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #e67e22;
+      margin-bottom: 12px;
+    }
+    .logo{
+        width: 100px;
+        height: 100px;
+    }
+     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #404d25;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #2d381a;
+      transform: scale(1.05);
+    }
+
+    .btn i {
+      font-size: 14px;
+    }
+        /* Floating Social Buttons */
+    .social-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    .social-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    .social-btn:hover { transform: scale(1.1); }
+
+    .wa { background: #25D366; }
+    .fb { background: #1877F2; }
+
+    .social-btn svg { width: 26px; height: 26px; fill: #fff; }
+    /* Top banner */
+    .top-banner {
+      background: #4CAF50;
+      color: #fff;
+      padding: 0.5rem;
+      font-size: 0.9rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .banner-text {
+      display: inline-block;
+      animation: scroll-left 15s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .close-banner {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 1.2rem;
+      background: transparent;
+      border: none;
+      color: #fff;
+    }
+    .quantity-control {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .quantity-control button {
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+      background: #eee;
+      border: none;
+      cursor: pointer;
+    }
+
+    .quantity-control span {
+      padding: 0 10px;
+      font-weight: bold;
+    }
+
+  </style> 
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      direction: rtl;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .card {
+      width: 200px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+    .quantity-control {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .quantity-control button {
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+    }
+    .btn {
+      background-color: green;
+      color: white;
+      padding: 8px 12px;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+<style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f4f4;
+      padding: 40px;
+      direction: rtl;
+      text-align: center;
+    }
+
+    .products-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .product {
+      width: 250px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .product:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0, 128, 0, 0.3);
+    }
+
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 2px solid #eee;
+    }
+
+    .product strong {
+      display: block;
+      margin-top: 15px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .product p {
+      color: #888;
+      margin: 10px 0;
+    }
+
+    .quantity-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 15px 0;
+  gap: 10px;
+}
+
+.quantity-controls button {
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #eeeeee;
+  color: #333;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.quantity-controls button:hover {
+  background-color: #c8e6c9;
+  transform: scale(1.1);
+}
+
+.quantity-controls button:active {
+  transform: scale(0.95);
+  background-color: #a5d6a7;
+}
+
+.quantity {
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 30px;
+  text-align: center;
+}
+
+    .product button:last-child {
+      margin-bottom: 15px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+
+    .product button:last-child:hover {
+      background-color: #218838;
+    }
+  </style>
+    <style>
+  
+
+    .twabel_h1 {
+      font-size: 48px;
+      font-weight: 800;
+      display:inline;
+      gap: 5px;
+      color: #794f08;
+      /* padding: 80px; */
+      
+    }
+
+    .twabel_h1 span {
+      display: inline-block;
+      animation: wave 1.5s ease-in-out infinite;
+    }
+
+    .twabel_h1 span:nth-child(1) { animation-delay: 0s; }
+    .twabel_h1 span:nth-child(2) { animation-delay: 0.1s; }
+    .twabel_h1 span:nth-child(3) { animation-delay: 0.2s; }
+    .twabel_h1 span:nth-child(4) { animation-delay: 0.3s; }
+    .twabel_h1 span:nth-child(5) { animation-delay: 0.4s; }
+    .twabel_h1 span:nth-child(6) { animation-delay: 0.5s; }
+    .twabel_h1 span:nth-child(7) { animation-delay: 0.6s; }
+    .twabel_h1 span:nth-child(8) { animation-delay: 0.7s; }
+    .twabel_h1 span:nth-child(9) { animation-delay: 0.8s; }
+    .twabel_h1 span:nth-child(10) { animation-delay: 0.9s; }
+    .twabel_h1 span:nth-child(11) { animation-delay: 1s; }
+    .twabel_h1 span:nth-child(12) { animation-delay: 1.1s; }
+
+    @keyframes wave {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+  </style>
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Top Banner -->
+  <div class="top-banner" id="topBanner">
+    <div class="banner-text">🚚  شحن مجاني للطلبات فوق 1000ج  داخل محافظه اسيوط | 🚚 شحن مجاني للطلبات فوق 2000ج  لجميع قري و مراكز اسيوط</div>
+    <button class="close-banner" onclick="document.getElementById('topBanner').style.display='none'">✖</button>
+  </div>
+  <header>
+    <h1><img src="logo.png" alt="" class="logo"></h1>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <nav id="nav">
+      <!-- Bottom Navbar -->
+
+  <nav>
+    <a href="#" class="active"><i class="fa-solid fa-house"></i>الرئيسية</a>
+    <a href="#"><i class="fa-solid fa-magnifying-glass"></i>بحث</a>
+    <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i>سلة</a>
+    <a href="#"><i class="fa-solid fa-user"></i>حساب</a>
+    
+  </nav>
+    
+  </header>
+   <div class="twabel_h1">
+    <span>اهلا</span>
+    <span></span>
+    <span>بكم</span>
+    <span></span>
+    <span>في</span>
+    <span></span>
+    <span>موقع</span>
+    <span></span>
+    <span> عطاره</span>
+    <span></span>
+    <span>يوسف</span>
+    <span></span>
+     <span>بكر</span>
+      
+  </div>
+
+ <section class="hero-slider">
+  <div class="slide active">
+    <img src="bg1.jpg" alt="صورة 1">
+  </div>
+  <div class="slide">
+    <img src="bg2.jpg" alt="صورة 2">
+  </div>
+  <div class="slide">
+    <img src="bg3.png" alt="صورة 3">
+  </div>
+  <div class="slide">
+    <img src="bg4.jpg" alt="صورة 4">
+  </div>
+
+  <div class="overlay">
+    <h2>حلول صحية من الطبيعة 🌿</h2>
+    <p>أفضل المنتجات الطبيعية والعضوية</p>
+    <a href="#" class="btn">تسوق الآن</a>
+  </div>
+</section>
+  <section class="products">
+  <!-- قسم التوابل  -->
+  <div class="product" >
+    <a class="img-link" href="twabel.html" >
+       <a class="img-link" href="twabel.html" > <img src="قسم التوابل.jpeg" alt=" قسم التوابل "  /></a>
+       <a class="img-link" href="twabel.html" > <button >قسم التوابل</button></a>
+      </a>
+  </div>
+  <!-- قسم الزيوت الطبيعيه  -->
+  <div class="product" >
+    <a class="img-link" href="oils.html" >
+       <a class="img-link" href="oils.html" > <img src="الزيوت الطبيعيه.jpeg" alt=" قسم الزيوت الطبيعيه "  /></a>
+       <a class="img-link" href="oils.html" > <button >قسم الزيوت الطبيعيه</button></a>
+      </a>
+  </div>
+  <!-- قسم خامات الحلويات  -->
+  <div class="product" >
+    <a class="img-link" href="sweets.html" >
+       <a class="img-link" href="sweets.html" > <img src="قسم الحلويات.jpeg" alt=" قسم خامات الحلويات "  /></a>
+       <a class="img-link" href="sweets.html" > <button >قسم خامات الحلويات</button></a>
+      </a>
+  </div>
+  <!-- قسم الاعشاب  -->
+  <div class="product" >
+    <a class="img-link" href="herbs.html" >
+       <a class="img-link" href="herbs.html" > <img src="قسم الاعشاب.jpeg" alt=" قسم الاعشاب "  /></a>
+       <a class="img-link" href="herbs.html" > <button >قسم الاعشاب</button></a>
+      </a>
+  </div>
+  <!-- قسم الحبوب و البذور  -->
+  <div class="product" >
+    <a class="img-link" href="twabel.html" >
+       <a class="img-link" href="twabel.html" > <img src="قسم الحبوب و البذور.jpeg" alt=" قسم الحبوب و البذور "  /></a>
+       <a class="img-link" href="twabel.html" > <button >قسم الحبوب و البذور</button></a>
+      </a>
+  </div><!-- قسم المشروبات  -->
+  <div class="product" >
+    <a class="img-link" href="twabel.html" >
+       <a class="img-link" href="twabel.html" > <img src="قسم المشروبات.jpeg" alt=" قسم المشروبات "  /></a>
+       <a class="img-link" href="twabel.html" > <button >قسم المشروبات</button></a>
+      </a>
+  </div><!-- قسم عسل النحل  -->
+  <div class="product" >
+    <a class="img-link" href="twabel.html" >
+       <a class="img-link" href="twabel.html" > <img src="قسم عسل النحل.jpeg" alt=" قسم عسل النحل "  /></a>
+       <a class="img-link" href="twabel.html" > <button >قسم عسل النحل</button></a>
+      </a>
+  </div><!-- قسم المنظفات  -->
+  <div class="product" >
+    <a class="img-link" href="twabel.html" >
+       <a class="img-link" href="twabel.html" > <img src="قسم المنظفات.jpeg" alt=" قسم المنظفات "  /></a>
+       <a class="img-link" href="twabel.html" > <button >قسم المنظفات</button></a>
+      </a>
+  </div>
+  </section>
+  <footer>
+    <p>© 2025 جميع الحقوق محفوظة - بكر</p>
+  </footer>
+  <script>
+    // Toggle Menu
+    const menuToggle = document.getElementById("menu-toggle");
+    const nav = document.getElementById("nav");
+
+    menuToggle.addEventListener("click", () => {
+      nav.classList.toggle("active");
+    });
+  </script>
+<script>
+  const texts = [
+    "حلول صحية من الطبيعة 🌿",
+    "منتجات عضوية 100% 🍃",
+    "أفضل أعشاب من مزارعنا 🌱",
+    "حياة صحية تبدأ من هنا 💚"
+  ];
+
+  let index = 0;
+  const heroText = document.getElementById("hero-text");
+
+  function changeText() {
+    heroText.style.opacity = 0; // إخفاء تدريجي
+    setTimeout(() => {
+      heroText.textContent = texts[index];
+      heroText.style.opacity = 1; // إظهار تدريجي
+      index = (index + 1) % texts.length; // تدوير
+    }, 1000);
+  }
+
+ 
+
+</script>
+<script>
+  let slides = document.querySelectorAll(".slide");
+  let indexx = 0;
+
+  function showSlide() {
+    // اخفاء كل الصور
+    slides.forEach(slide => slide.classList.remove("active"));
+    // اظهار الصورة الحالية
+    slides[index].classList.add("active");
+    // الانتقال للصورة التالية
+    index = (index + 1) % slides.length;
+  }
+
+  // أول تشغيل
+  showSlide();
+  // تغيير الصورة كل 3 ثواني
+  setInterval(showSlide, 3000);
+
+</script>
+<!-- Social Floating Buttons -->
+  <div class="social-float">
+    <!-- WhatsApp -->
+    <a class="social-btn wa" href="https://wa.me/201008478563?text=مرحبا" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32"><path d="M19.11 17.26a1 1 0 0 1-.58-.19 9.6 9.6 0 0 1-2.1-1.57 9.78 9.78 0 0 1-1.67-2.05 1 1 0 0 1 .12-1.21l.57-.74a.74.74 0 0 0-.05-.94l-1.28-1.57a.74.74 0 0 0-1.02-.15 3.18 3.18 0 0 0-1.67 2.79c0 .32.05.66.15 1 .34 1.22 1.1 2.51 2.29 3.87 1.8 2.06 3.56 3.28 5.3 3.67.32.07.63.1.93.1a3.19 3.19 0 0 0 2.78-1.68.74.74 0 0 0-.15-1.02l-1.57-1.28a.74.74 0 0 0-.94-.06l-.74.58a1 1 0 0 1-.56.14Z"/><path d="M26.35 5.65A13 13 0 0 0 4.77 21.72L4 28l6.45-1.63A13 13 0 0 0 28 15a12.93 12.93 0 0 0-1.65-9.35Zm-1.82 15.94a10.92 10.92 0 0 1-12.2 2.33l-.35-.16-3.8.96.5-3.95-.18-.33A10.92 10.92 0 1 1 24.53 21.6Z"/></svg>
+    </a>
+    <!-- Facebook -->
+    <a class="social-btn fb" href="https://www.facebook.com/share/19WYPN9xCQ/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.2l-.4 3h-1.8v7A10 10 0 0 0 22 12" fill="#fff"/></svg>
+    </a>
+  </div>
+  
+  <script>
+    // تعديل الكمية في كل كارت
+    function changeQuantity(button, delta) {
+      const quantitySpan = button.parentElement.querySelector('.quantity');
+      let quantity = parseInt(quantitySpan.textContent);
+      quantity += delta;
+      if (quantity < 1) quantity = 1;
+      quantitySpan.textContent = quantity;
+    }
+
+    // ربط زر "أضف إلى السلة" بالكمية المختارة
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.card');
+        const id = card.getAttribute('data-id');
+        const name = card.getAttribute('data-name');
+        const price = parseFloat(card.getAttribute('data-price'));
+        const image = card.getAttribute('data-image');
+        const quantity = parseInt(card.querySelector('.quantity').textContent);
+
+        // هنا يتم تنفيذ العملية المطلوبة (مثلاً إرسالها إلى السلة أو تخزينها)
+        console.log(`✅ تم إضافة المنتج للسلة:
+          - ID: ${id}
+          - الاسم: ${name}
+          - السعر: ${price}
+          - الكمية: ${quantity}
+          - الصورة: ${image}
+        `);
+
+        alert(`تم إضافة ${quantity} × ${name} إلى السلة`);
+      });
+    });
+  </script>
+
+
+  <script>
+    function increaseQty(button) {
+      const qtySpan = button.parentElement.querySelector('.quantity');
+      qtySpan.textContent = parseInt(qtySpan.textContent) + 1;
+    }
+
+    function decreaseQty(button) {
+      const qtySpan = button.parentElement.querySelector('.quantity');
+      const currentQty = parseInt(qtySpan.textContent);
+      if (currentQty > 1) {
+        qtySpan.textContent = currentQty - 1;
+      }
+    }
+
+    function addToCart(button) {
+      const product = button.closest('.product');
+      const name = product.getAttribute('data-name');
+      const price = parseFloat(product.getAttribute('data-price'));
+      const quantity = parseInt(product.querySelector('.quantity').textContent);
+
+      // استرجاع السلة من localStorage
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      // تحقق إن كان المنتج مضاف من قبل
+      const existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({ name, price, quantity });
+      }
+
+      // حفظ السلة من جديد
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      alert('تمت إضافة المنتج إلى السلة!');
+    }
+  </script>
+
+</body>
+</html>
+</body>
+</html>

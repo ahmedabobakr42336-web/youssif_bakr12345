@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم - عطارة يوسف بكر</title>
+  <style>
+    body { font-family: 'Cairo', sans-serif; padding:20px; background:#f4f6f9; }
+    h1 { color:#2c3e50; margin-bottom:20px; }
+    .section { background:#fff; padding:15px; margin-bottom:20px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    table { width:100%; border-collapse: collapse; margin-top:10px; }
+    th, td { border:1px solid #ddd; padding:8px; text-align:center; }
+    th { background:#27ae60; color:#fff; }
+    button { padding:6px 12px; border:none; border-radius:4px; cursor:pointer; }
+    .deleteBtn { background:#e74c3c; color:#fff; }
+    .doneBtn { background:#27ae60; color:#fff; }
+  </style>
+</head>
+<body>
+  <h1>📊 لوحة التحكم</h1>
+
+  <!-- إدارة المنتجات -->
+  <div class="section">
+    <h2>📦 المنتجات</h2>
+    <form id="productForm">
+      <input type="text" id="pname" placeholder="اسم المنتج" required>
+      <input type="number" id="pprice" placeholder="السعر" required>
+      <input type="text" id="pimage" placeholder="رابط الصورة">
+      <button type="submit">➕ إضافة منتج</button>
+    </form>
+    <table id="productsTable">
+      <thead>
+        <tr><th>الاسم</th><th>السعر</th><th>صورة</th><th>إجراءات</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- إدارة الطلبات -->
+  <div class="section">
+    <h2>🛒 الطلبات</h2>
+    <table id="ordersTable">
+      <thead>
+        <tr><th>العميل</th><th>الهاتف</th><th>المجموع</th><th>المنتجات</th><th>إجراءات</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // 📦 إضافة منتج
+    document.getElementById("productForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("pname").value;
+      const price = parseFloat(document.getElementById("pprice").value);
+      const image = document.getElementById("pimage").value;
+
+      db.collection("products").add({ name, price, image }).then(() => {
+        alert("✅ تم إضافة المنتج!");
+        document.getElementById("productForm").reset();
+      });
+    });
+
+    // 📋 عرض المنتجات
+    function loadProducts() {
+      db.collection("products").onSnapshot(snapshot => {
+        const tbody = document.querySelector("#productsTable tbody");
+        tbody.innerHTML = "";
+        snapshot.forEach(doc => {
+          const product = doc.data();
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${product.name}</td>
+            <td>${product.price} ج.م</td>
+            <td><img src="${product.image}" width="50"></td>
+            <td><button class="deleteBtn" onclick="deleteProduct('${doc.id}')">🗑️ حذف</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+    }
+
+    // ❌ حذف منتج
+    function deleteProduct(id) {
+      db.collection("products").doc(id).delete().then(() => {
+        alert("🗑️ تم حذف المنتج!");
+      });
+    }
+
+    // 🛒 عرض الطلبات
+    function loadOrders() {
+      db.collection("orders").onSnapshot(snapshot => {
+        const tbody = document.querySelector("#ordersTable tbody");
+        tbody.innerHTML = "";
+        snapshot.forEach(doc => {
+          const order = doc.data();
+          const items = order.items.map(i => `${i.name} × ${i.quantity}`).join("<br>");
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${order.customerName}</td>
+            <td>${order.phone}</td>
+            <td>${order.total} ج.م</td>
+            <td>${items}</td>
+            <td>
+              <button class="doneBtn" onclick="markDone('${doc.id}')">✅ تم</button>
+              <button class="deleteBtn" onclick="deleteOrder('${doc.id}')">🗑️ حذف</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+    }
+
+    // ✅ تعليم الطلب كمنفذ
+    function markDone(id) {
+      db.collection("orders").doc(id).update({ status: "done" });
+    }
+
+    // ❌ حذف الطلب
+    function deleteOrder(id) {
+      db.collection("orders").doc(id).delete().then(() => {
+        alert("🗑️ تم حذف الطلب!");
+      });
+    }
+
+    loadProducts();
+    loadOrders();
+  </script>
+</body>
+</html>

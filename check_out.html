@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>فاتورة الطلب</title>
+
+    <!-- خط Cairo Play -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo+Play:wght@200..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        font-family: "Cairo Play", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: weight;
+        font-style: normal;
+        font-variation-settings: "slnt" 0;
+      }
+
+      body {
+        font-family: "Cairo", sans-serif;
+        background-color: #f0fff0;
+        padding: 40px 20px;
+        color: #333;
+        text-align: right;
+      }
+
+      h1 {
+        color: #2e7d32;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 32px;
+        font-weight: 900;
+        animation: fadeInDown 0.8s ease-in-out;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        max-width: 600px;
+        margin: 0 auto 20px;
+      }
+
+      li {
+        background-color: #fff;
+        margin-bottom: 15px;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #d4d4d4;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: fadeInUp 0.6s ease forwards;
+        opacity: 0;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      li:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
+      }
+
+      .total,
+      .delivery {
+        font-size: 22px;
+        font-weight: bold;
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 15px 20px;
+        background: #d9f0d9;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        color: #1b5e20;
+      }
+
+      .delivery {
+        background: #f9e6e6;
+        color: #b71c1c;
+      }
+
+      button {
+        background-color: #d32f2f;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        display: block;
+        margin: 30px auto 0;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        animation: fadeIn 0.8s ease;
+        user-select: none;
+      }
+
+      button:hover {
+        background-color: #b71c1c;
+        transform: scale(1.05);
+      }
+
+      button:active {
+        transform: scale(0.95);
+      }
+
+      a {
+        color: white;
+        text-decoration: none;
+        display: block;
+      }
+
+      /* ==== Animations ==== */
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🛒 الفاتورة</h1>
+
+    <ul id="cart-items"></ul>
+
+    <div class="delivery">
+      <span>خدمة التوصيل:</span>
+      <span id="delivery-fee">LE 20</span>
+    </div>
+
+    <div class="total" id="total-price">المجموع النهائي: LE 0</div>
+
+    <button>
+      <a href="1.html">إتمام الشراء</a>
+    </button>
+
+    <!-- pdfMake من CDN موثوق -->
+    <script src="https://cdn.jsdelivr.net/npm/pdfmake@0.2.7/build/pdfmake.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfmake@0.2.7/build/vfs_fonts.js"></script>
+
+    <script>
+      function loadCart() {
+        const cartItemsContainer = document.getElementById("cart-items");
+        const totalContainer = document.getElementById("total-price");
+        const deliveryFee = 20;
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let subtotal = 0;
+
+        cartItemsContainer.innerHTML = "";
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = "<li>السلة فارغة.</li>";
+          totalContainer.textContent = "المجموع النهائي: LE 0";
+          return;
+        }
+
+        cart.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = `${item.name} - ${item.quantity} × ${item.price} = LE ${
+            item.quantity * item.price
+          }`;
+          cartItemsContainer.appendChild(li);
+          subtotal += item.price * item.quantity;
+        });
+
+        const finalTotal = subtotal + deliveryFee;
+        totalContainer.textContent = `المجموع النهائي: LE ${finalTotal}`;
+      }
+
+      window.onload = loadCart;
+    </script>
+  </body>
+</html>

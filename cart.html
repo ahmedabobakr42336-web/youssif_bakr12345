@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>سلة المشتريات</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      padding: 40px 20px;
+      background-color: #f0fff0;
+      color: #333;
+    }
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 32px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 600px;
+      margin: auto;
+    }
+    li {
+      background-color: #fff;
+      margin-bottom: 15px;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #d4d4d4;
+    }
+    .total {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 30px;
+      color: #1b5e20;
+      text-align: center;
+    }
+    button {
+      background-color: #2e7d32;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      display: block;
+      margin: 20px auto 0;
+    }
+    button:hover {
+      background-color: #1b5e20;
+    }
+    a{
+      text-decoration: none;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🛒 سلة المشتريات</h1>
+  <ul id="cart-items"></ul>
+
+  <div class="total" id="total-price">المجموع: LE 0</div>
+
+  <button onclick="clearCart()">مسح السلة</button>
+  <!-- <button onclick="confirmOrder()">تأكيد الطلب</button> -->
+     <button >  <a href="check_out.html">  تأكيد الطلب </a></button>
+
+  <a href="bakr.html">
+    <button style="background-color:#0288d1;">العودة إلى المنتجات</button>
+  </a>
+
+  <!-- Firebase compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // 🔥 بيانات مشروعك من Firebase Console
+    const firebaseConfig = {
+     apiKey: "AIzaSyD-pSGPlz4gHmBpzHAzF1bExzkz1JWCAT4",
+  authDomain: "youssif-bakr-website.firebaseapp.com",
+  projectId: "youssif-bakr-website",
+  storageBucket: "youssif-bakr-website.firebasestorage.app",
+  messagingSenderId: "303842130399",
+  appId: "1:303842130399:web:5ce879e0022085c1a42c6a",
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    function loadCart() {
+      const cartItemsContainer = document.getElementById('cart-items');
+      const totalContainer = document.getElementById('total-price');
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let total = 0;
+
+      cartItemsContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<li>السلة فارغة.</li>';
+        totalContainer.textContent = 'المجموع: LE 0';
+        return;
+      }
+
+      cart.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.name} - ${item.quantity} × ${item.price} = LE ${item.quantity * item.price}`;
+        cartItemsContainer.appendChild(li);
+        total += item.price * item.quantity;
+      });
+
+      totalContainer.textContent = `المجموع: LE ${total}`;
+    }
+
+    function clearCart() {
+      localStorage.removeItem('cart');
+      loadCart();
+    }
+
+    // ✅ حفظ الطلب في Firestore
+    async function confirmOrder() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      if (cart.length === 0) {
+        alert("⚠️ السلة فارغة!");
+        return;
+      }
+
+      try {
+        await db.collection("orders").add({
+          items: cart,
+          createdAt: new Date(),
+          status: "new"
+        });
+        alert("✅ تم تأكيد الطلب وحُفظ في قاعدة البيانات");
+        clearCart();
+      } catch (error) {
+        console.error("خطأ في حفظ الطلب:", error);
+        alert("❌ حصل خطأ أثناء الحفظ");
+      }
+    }
+
+    window.onload = loadCart;
+  </script>
+</body>
+</html>
